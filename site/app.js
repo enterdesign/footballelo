@@ -14,6 +14,7 @@ const WIKI_LINK = lnk("https://en.wikipedia.org", L("wiki_en"));
 const WIKI = `${WIKI_LINK} (CC BY-SA)`;
 const WIKI_OPENFOOTBALL = `${lnk("https://github.com/openfootball", "openfootball")}, football-data.org ${L("and")} ${WIKI_LINK}`;
 const NHL_SRC = lnk("https://api.nhle.com/stats/rest/en/game", "NHL statistics API");
+const NBA_SRC = `${lnk("https://github.com/fivethirtyeight/data/tree/master/nba-elo", "FiveThirtyEight / Basketball-Reference")} (1946/47-2014/15) ${L("and")} ${lnk("https://www.espn.com/nba/scoreboard", "ESPN")}`;
 const COMPS = {
   ucl: {file: "data/ucl.json", c1: "#0b1d4d", c2: "#2147a8", img: "img/ucl.jpg", eyebrow: "UEFA Champions League", noun: "Clubs", period: "Seasons", live: "updated daily",
         group: t => t.code, groupLabel: t => t.country, first: "1992/93"},
@@ -54,6 +55,9 @@ const COMPS = {
   nhl: {file: "data/nhl.json", c1: "#0b1d3a", c2: "#2a5d9f", img: "img/home.jpg", eyebrow: "NHL (1917/18 →)", short: "NHL", noun: "Teams", period: "Seasons", live: "updated daily",
         group: t => t.country, groupLabel: t => t.country, first: "1917/18", section: "na", source: NHL_SRC,
         note: "Every regular-season and playoff game since 1917/18, one rating per franchise (Quebec Nordiques and Colorado Avalanche are one team). K is 8 in the regular season and grows with every playoff round to 32 in the Stanley Cup Final. Ties (until 2004/05) are draws; a win in overtime or a shoot-out is a full win and a loss a full loss. Playoff games against teams of other leagues (1918-26) are not rated. The 2004/05 season was cancelled."},
+  nba: {file: "data/nba.json", c1: "#17408b", c2: "#c9082a", img: "img/home.jpg", eyebrow: "NBA (1946/47 →)", short: "NBA", noun: "Teams", period: "Seasons", live: "updated daily",
+        group: t => t.country, groupLabel: t => t.country, first: "1946/47", section: "na", source: NBA_SRC,
+        note: "Every regular-season (play-in included) and playoff game since 1946/47, one rating per franchise (Seattle SuperSonics and Oklahoma City Thunder are one team). K is 8 in the regular season and grows with every playoff round to 32 in the NBA Finals. There are no ties; a win in overtime is a full win and a loss a full loss. ABA games are not rated: the ABA clubs enter at their first NBA game. All-Star games and the NBA Cup final are not rated."},
 };
 // Language overrides of the competition cards (names, notes, country line, nouns), see i18n.js
 if (LANG !== "en") {

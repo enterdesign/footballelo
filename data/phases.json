@@ -321,5 +321,32 @@
    "k": 32,
    "color": "#b3261e"
   }
+ },
+ "nba": {
+  "league": {
+   "label": "LG",
+   "k": 8,
+   "color": "#4a78a8"
+  },
+  "r16": {
+   "label": "R16",
+   "k": 12,
+   "color": "#4a78a8"
+  },
+  "qf": {
+   "label": "QF",
+   "k": 16,
+   "color": "#7a6aa8"
+  },
+  "sf": {
+   "label": "SF",
+   "k": 24,
+   "color": "#c2703d"
+  },
+  "final": {
+   "label": "FIN",
+   "k": 32,
+   "color": "#b3261e"
+  }
  }
 }
