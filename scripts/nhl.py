@@ -2,7 +2,7 @@
 
 Rules, the same as for football (see elo.py): everybody starts at 1600, no home advantage, no goal-difference bonus. A win is a win whether it came in
 regulation, overtime or a shoot-out (the score of the winner is one goal higher); a tie (until 2004/05) is a draw; a loss in overtime counts as a loss.
-K-factor: 8 in the regular season, then it grows with every playoff round up to the final (10, 12, 14, 16; the qualifying round of 2020 is 8).
+K-factor: 8 in the regular season, then it grows with every playoff round up to the final (12, 16, 24, 32; the qualifying round of 2020 is 8).
 
 Teams are franchises: the API's team ids are grouped by franchise (Quebec Nordiques and Colorado Avalanche are one team). The API files the first
 Winnipeg Jets (1979-96, now the Coyotes/Mammoth franchise) under the 2011 Jets, which FRANCHISE_FIX corrects.

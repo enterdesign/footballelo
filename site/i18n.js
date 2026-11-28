@@ -133,7 +133,7 @@ window.I18N = {
       euro: {eyebrow: "Eurocopa de la UEFA", short: "Eurocopa", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Solo se incluyen las ediciones desde 1993: desde entonces el torneo tiene un formato estable (grupos, cuartos de final, semifinales, tercer puesto, final). Las ediciones anteriores eran ligas con formatos cambiantes y registros incompletos."},
       nl: {eyebrow: "Liga de Naciones de la UEFA", short: "Liga de Naciones"},
-      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos los partidos de liga regular y playoffs desde 1917/18, una puntuación por franquicia (Quebec Nordiques y Colorado Avalanche son un solo equipo). K es 8 en la liga regular y crece en cada ronda de playoffs hasta 16 en la final de la Copa Stanley. Los empates (hasta 2004/05) son empates; una victoria en la prórroga o en los penaltis es una victoria completa y una derrota, una derrota completa. Los partidos de playoffs contra equipos de otras ligas (1918-26) no se valoran. La temporada 2004/05 se canceló."},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos los partidos de liga regular y playoffs desde 1917/18, una puntuación por franquicia (Quebec Nordiques y Colorado Avalanche son un solo equipo). K es 8 en la liga regular y crece en cada ronda de playoffs hasta 32 en la final de la Copa Stanley. Los empates (hasta 2004/05) son empates; una victoria en la prórroga o en los penaltis es una victoria completa y una derrota, una derrota completa. Los partidos de playoffs contra equipos de otras ligas (1918-26) no se valoran. La temporada 2004/05 se canceló."},
     },
     pt: {
       ucl: {eyebrow: "Liga dos Campeões da UEFA", short: "Liga dos Campeões"},
@@ -150,7 +150,7 @@ window.I18N = {
       euro: {eyebrow: "Eurocopa da UEFA", short: "Eurocopa", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Só estão incluídas as edições a partir de 1993: desde então o torneio tem um formato estável (grupos, quartas de final, semifinais, terceiro lugar, final). As edições anteriores eram ligas com formatos variáveis e registros incompletos."},
       nl: {eyebrow: "Liga das Nações da UEFA", short: "Liga das Nações"},
-      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos os jogos da temporada regular e dos playoffs desde 1917/18, uma pontuação por franquia (Quebec Nordiques e Colorado Avalanche são uma só equipe). K é 8 na temporada regular e cresce a cada rodada dos playoffs até 16 na final da Stanley Cup. Empates (até 2004/05) são empates; uma vitória na prorrogação ou nos pênaltis é uma vitória completa e uma derrota, uma derrota completa. Jogos de playoffs contra equipes de outras ligas (1918-26) não são avaliados. A temporada 2004/05 foi cancelada."},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos os jogos da temporada regular e dos playoffs desde 1917/18, uma pontuação por franquia (Quebec Nordiques e Colorado Avalanche são uma só equipe). K é 8 na temporada regular e cresce a cada rodada dos playoffs até 32 na final da Stanley Cup. Empates (até 2004/05) são empates; uma vitória na prorrogação ou nos pênaltis é uma vitória completa e uma derrota, uma derrota completa. Jogos de playoffs contra equipes de outras ligas (1918-26) não são avaliados. A temporada 2004/05 foi cancelada."},
     },
     pl: {
       ucl: {eyebrow: "Liga Mistrzów UEFA", short: "Liga Mistrzów"},
@@ -167,7 +167,7 @@ window.I18N = {
       euro: {eyebrow: "Mistrzostwa Europy UEFA", short: "Mistrzostwa Europy", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Uwzględniono tylko edycje od 1993 roku: od tego czasu turniej ma stały format (grupy, ćwierćfinały, półfinały, mecz o trzecie miejsce, finał). Wcześniejsze edycje były ligami o zmiennych formatach i niepełnych zapisach."},
       nl: {eyebrow: "Liga Narodów UEFA", short: "Liga Narodów"},
-      nhl: {eyebrow: "NHL (1917/18 →)", note: "Wszystkie mecze sezonu zasadniczego i play-offów od 1917/18, jeden ranking na franczyzę (Quebec Nordiques i Colorado Avalanche to jedna drużyna). K wynosi 8 w sezonie zasadniczym i rośnie z każdą rundą play-offów do 16 w finale Pucharu Stanleya. Remisy (do 2004/05) są remisami; zwycięstwo po dogrywce lub karnych to pełne zwycięstwo, a porażka to pełna porażka. Mecze play-offów z drużynami z innych lig (1918-26) nie są liczone. Sezon 2004/05 odwołano."},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Wszystkie mecze sezonu zasadniczego i play-offów od 1917/18, jeden ranking na franczyzę (Quebec Nordiques i Colorado Avalanche to jedna drużyna). K wynosi 8 w sezonie zasadniczym i rośnie z każdą rundą play-offów do 32 w finale Pucharu Stanleya. Remisy (do 2004/05) są remisami; zwycięstwo po dogrywce lub karnych to pełne zwycięstwo, a porażka to pełna porażka. Mecze play-offów z drużynami z innych lig (1918-26) nie są liczone. Sezon 2004/05 odwołano."},
     },
   },
   region: {

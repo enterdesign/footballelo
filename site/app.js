@@ -53,7 +53,7 @@ const COMPS = {
         source: INTL},
   nhl: {file: "data/nhl.json", c1: "#0b1d3a", c2: "#2a5d9f", img: "img/home.jpg", eyebrow: "NHL (1917/18 →)", short: "NHL", noun: "Teams", period: "Seasons", live: "updated daily",
         group: t => t.country, groupLabel: t => t.country, first: "1917/18", section: "na", source: NHL_SRC,
-        note: "Every regular-season and playoff game since 1917/18, one rating per franchise (Quebec Nordiques and Colorado Avalanche are one team). K is 8 in the regular season and grows with every playoff round to 16 in the Stanley Cup Final. Ties (until 2004/05) are draws; a win in overtime or a shoot-out is a full win and a loss a full loss. Playoff games against teams of other leagues (1918-26) are not rated. The 2004/05 season was cancelled."},
+        note: "Every regular-season and playoff game since 1917/18, one rating per franchise (Quebec Nordiques and Colorado Avalanche are one team). K is 8 in the regular season and grows with every playoff round to 32 in the Stanley Cup Final. Ties (until 2004/05) are draws; a win in overtime or a shoot-out is a full win and a loss a full loss. Playoff games against teams of other leagues (1918-26) are not rated. The 2004/05 season was cancelled."},
 };
 // Language overrides of the competition cards (names, notes, country line, nouns), see i18n.js
 if (LANG !== "en") {

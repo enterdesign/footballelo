@@ -311,7 +311,7 @@ Poprzedni wygląd „gazetowy” jest w `site/style.classic.css` i działa na ty
 
 - Źródło: oficjalne API statystyk NHL (`https://api.nhle.com/stats/rest/en/game|team|franchise`, bez klucza). Kod: `scripts/nhl.py`, dane: `data/matches/nhl.json`, `data/teams_nhl.json`.
 - Zasady jak w piłce: start 1600, bez przewagi własnego lodu i bonusu za różnicę bramek. Wygrana po dogrywce/karnych to pełna wygrana, przegrana po dogrywce to pełna przegrana, remis (do 2004/05) to remis.
-- K: sezon zasadniczy 8, play-offy liczone od finału wstecz: finał 16, półfinał konferencji 14, druga runda 12, pierwsza runda 10, runda kwalifikacyjna 2020 – 8 (`data/phases.json`, klucz `nhl`).
+- K: sezon zasadniczy 8, play-offy liczone od finału wstecz: finał 32, półfinał konferencji 24, druga runda 16, pierwsza runda 12, runda kwalifikacyjna 2020 – 8 (`data/phases.json`, klucz `nhl`).
 - Drużyny to franczyzy (Quebec Nordiques = Colorado Avalanche). API przypisuje pierwsze Winnipeg Jets (1979–96) do franczyzy z 2011 roku – poprawia to `FRANCHISE_FIX` w `nhl.py`.
 - Mecze play-offów z drużynami spoza NHL (1918–26) nie są liczone; sezon 2004/05 został odwołany.
 - Codzienna synchronizacja odświeża dwa ostatnie sezony; sezon jest zastępowany tylko gdy świeża kopia ma co najmniej tyle meczów co zapisana.

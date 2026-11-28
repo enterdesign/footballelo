@@ -45,7 +45,7 @@ class Nhl(unittest.TestCase):
     def test_k_values(self):
         import json
         ph = json.loads((Path(__file__).resolve().parent.parent / "data" / "phases.json").read_text())["nhl"]
-        self.assertEqual([ph[k]["k"] for k in ("league", "r16", "qf", "sf", "final")], [8, 10, 12, 14, 16])
+        self.assertEqual([ph[k]["k"] for k in ("league", "r16", "qf", "sf", "final")], [8, 12, 16, 24, 32])
 
 
 if __name__ == "__main__":

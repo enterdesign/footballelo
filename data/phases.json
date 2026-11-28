@@ -303,22 +303,22 @@
   },
   "r16": {
    "label": "R16",
-   "k": 10,
+   "k": 12,
    "color": "#4a78a8"
   },
   "qf": {
    "label": "QF",
-   "k": 12,
+   "k": 16,
    "color": "#7a6aa8"
   },
   "sf": {
    "label": "SF",
-   "k": 14,
+   "k": 24,
    "color": "#c2703d"
   },
   "final": {
    "label": "FIN",
-   "k": 16,
+   "k": 32,
    "color": "#b3261e"
   }
  }
