@@ -1,0 +1,284 @@
+{
+ "Montréal Canadiens": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "MTL",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg"
+ },
+ "Montreal Wanderers": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "MWN"
+ },
+ "Ottawa Senators (1917)": {
+  "aliases": [
+   "St. Louis Eagles"
+  ],
+  "country": "Canada",
+  "code": "SEN",
+  "note": "Also St. Louis Eagles 1934-1935"
+ },
+ "Hamilton Tigers": {
+  "aliases": [
+   "Quebec Bulldogs"
+  ],
+  "country": "Canada",
+  "code": "HAM",
+  "note": "Also Quebec Bulldogs 1919-1920"
+ },
+ "Toronto Maple Leafs": {
+  "aliases": [
+   "Toronto Arenas",
+   "Toronto St. Patricks"
+  ],
+  "country": "Canada",
+  "code": "TOR",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+  "note": "Also Toronto Arenas 1917-1919, Toronto St. Patricks 1919-1927"
+ },
+ "Boston Bruins": {
+  "aliases": [],
+  "country": "United States",
+  "code": "BOS",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
+ },
+ "Montreal Maroons": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "MMR"
+ },
+ "New York Americans": {
+  "aliases": [
+   "Brooklyn Americans"
+  ],
+  "country": "United States",
+  "code": "NYA",
+  "note": "Also Brooklyn Americans 1941-1942"
+ },
+ "Pittsburgh Pirates": {
+  "aliases": [
+   "Philadelphia Quakers"
+  ],
+  "country": "United States",
+  "code": "PIR",
+  "note": "Also Philadelphia Quakers 1930-1931"
+ },
+ "New York Rangers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "NYR",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg"
+ },
+ "Chicago Blackhawks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CHI",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg"
+ },
+ "Detroit Red Wings": {
+  "aliases": [
+   "Detroit Cougars",
+   "Detroit Falcons"
+  ],
+  "country": "United States",
+  "code": "DET",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+  "note": "Also Detroit Cougars 1926-1930, Detroit Falcons 1930-1932"
+ },
+ "California Golden Seals": {
+  "aliases": [
+   "Oakland Seals",
+   "Cleveland Barons"
+  ],
+  "country": "United States",
+  "code": "CGS",
+  "note": "Also Oakland Seals 1967-1970, Cleveland Barons 1976-1978"
+ },
+ "Los Angeles Kings": {
+  "aliases": [],
+  "country": "United States",
+  "code": "LAK",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg"
+ },
+ "Dallas Stars": {
+  "aliases": [
+   "Minnesota North Stars"
+  ],
+  "country": "United States",
+  "code": "DAL",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+  "note": "Also Minnesota North Stars 1967-1993"
+ },
+ "Philadelphia Flyers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PHI",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg"
+ },
+ "Pittsburgh Penguins": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PIT",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg"
+ },
+ "St. Louis Blues": {
+  "aliases": [],
+  "country": "United States",
+  "code": "STL",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg"
+ },
+ "Buffalo Sabres": {
+  "aliases": [],
+  "country": "United States",
+  "code": "BUF",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg"
+ },
+ "Vancouver Canucks": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "VAN",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg"
+ },
+ "Calgary Flames": {
+  "aliases": [
+   "Atlanta Flames"
+  ],
+  "country": "Canada",
+  "code": "CGY",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+  "note": "Also Atlanta Flames 1972-1980"
+ },
+ "New York Islanders": {
+  "aliases": [],
+  "country": "United States",
+  "code": "NYI",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg"
+ },
+ "New Jersey Devils": {
+  "aliases": [
+   "Kansas City Scouts",
+   "Colorado Rockies"
+  ],
+  "country": "United States",
+  "code": "NJD",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+  "note": "Also Kansas City Scouts 1974-1976, Colorado Rockies 1976-1982"
+ },
+ "Washington Capitals": {
+  "aliases": [],
+  "country": "United States",
+  "code": "WSH",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_light.svg"
+ },
+ "Edmonton Oilers": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "EDM",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg"
+ },
+ "Carolina Hurricanes": {
+  "aliases": [
+   "Hartford Whalers"
+  ],
+  "country": "United States",
+  "code": "CAR",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+  "note": "Also Hartford Whalers 1979-1997"
+ },
+ "Colorado Avalanche": {
+  "aliases": [
+   "Quebec Nordiques"
+  ],
+  "country": "United States",
+  "code": "COL",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+  "note": "Also Quebec Nordiques 1979-1995"
+ },
+ "Arizona Coyotes": {
+  "aliases": [
+   "Winnipeg Jets (1979)",
+   "Phoenix Coyotes"
+  ],
+  "country": "United States",
+  "code": "ARI",
+  "note": "Also Winnipeg Jets (1979) 1979-1996, Phoenix Coyotes 1996-2014"
+ },
+ "San Jose Sharks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "SJS",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg"
+ },
+ "Ottawa Senators": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "OTT",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg"
+ },
+ "Tampa Bay Lightning": {
+  "aliases": [],
+  "country": "United States",
+  "code": "TBL",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg"
+ },
+ "Anaheim Ducks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "ANA",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg"
+ },
+ "Florida Panthers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "FLA",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg"
+ },
+ "Nashville Predators": {
+  "aliases": [],
+  "country": "United States",
+  "code": "NSH",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg"
+ },
+ "Winnipeg Jets": {
+  "aliases": [
+   "Atlanta Thrashers"
+  ],
+  "country": "Canada",
+  "code": "WPG",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+  "note": "Also Atlanta Thrashers 1999-2011"
+ },
+ "Columbus Blue Jackets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CBJ",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg"
+ },
+ "Minnesota Wild": {
+  "aliases": [],
+  "country": "United States",
+  "code": "MIN",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg"
+ },
+ "Vegas Golden Knights": {
+  "aliases": [],
+  "country": "United States",
+  "code": "VGK",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
+ },
+ "Seattle Kraken": {
+  "aliases": [],
+  "country": "United States",
+  "code": "SEA",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg"
+ },
+ "Utah Mammoth": {
+  "aliases": [
+   "Utah Hockey Club"
+  ],
+  "country": "United States",
+  "code": "UTA",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+  "note": "Also Utah Hockey Club 2024-2025"
+ }
+}

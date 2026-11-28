@@ -9,9 +9,9 @@ window.I18N = {
   division: {en: "Division", es: "División", pt: "Divisão", pl: "Dywizja"},
   // [plural label, singular, plural after a number]
   nouns: {
-    es: {Clubs: ["Clubes", "Club", "clubes"], Nations: ["Selecciones", "Selección", "selecciones"], Seasons: ["Temporadas", "Temporada", "temporadas"], Editions: ["Ediciones", "Edición", "ediciones"]},
-    pt: {Clubs: ["Clubes", "Clube", "clubes"], Nations: ["Seleções", "Seleção", "seleções"], Seasons: ["Temporadas", "Temporada", "temporadas"], Editions: ["Edições", "Edição", "edições"]},
-    pl: {Clubs: ["Kluby", "Klub", "klubów"], Nations: ["Reprezentacje", "Reprezentacja", "reprezentacji"], Seasons: ["Sezony", "Sezon", "sezonów"], Editions: ["Edycje", "Edycja", "edycji"]},
+    es: {Teams: ["Equipos", "Equipo", "equipos"], Clubs: ["Clubes", "Club", "clubes"], Nations: ["Selecciones", "Selección", "selecciones"], Seasons: ["Temporadas", "Temporada", "temporadas"], Editions: ["Ediciones", "Edición", "ediciones"]},
+    pt: {Teams: ["Equipes", "Equipe", "equipes"], Clubs: ["Clubes", "Clube", "clubes"], Nations: ["Seleções", "Seleção", "seleções"], Seasons: ["Temporadas", "Temporada", "temporadas"], Editions: ["Edições", "Edição", "edições"]},
+    pl: {Teams: ["Zespoły", "Zespół", "zespołów"], Clubs: ["Kluby", "Klub", "klubów"], Nations: ["Reprezentacje", "Reprezentacja", "reprezentacji"], Seasons: ["Sezony", "Sezon", "sezonów"], Editions: ["Edycje", "Edycja", "edycji"]},
   },
   dict: {
     wiki_en: ["English Wikipedia", "Wikipedia en inglés", "Wikipédia em inglês", "angielskiej Wikipedii"],
@@ -50,6 +50,11 @@ window.I18N = {
     sec_intl: ["International Competitions", "Competiciones internacionales", "Competições internacionais", "Rozgrywki międzynarodowe"],
     sec_uefa: ["UEFA Competitions", "Competiciones UEFA", "Competições da UEFA", "Rozgrywki UEFA"],
     sec_national: ["National Competitions", "Competiciones nacionales", "Competições nacionais", "Rozgrywki krajowe"],
+    sec_na: ["North American Leagues", "Ligas de Norteamérica", "Ligas norte-americanas", "Ligi północnoamerykańskie"],
+    legal: ["Team names, crests and logos belong to their owners and are shown only to identify teams, for information. This site is an independent fan project and is not affiliated with any league, club or federation.",
+            "Los nombres, escudos y logotipos de los equipos pertenecen a sus propietarios y se muestran solo para identificar a los equipos, con fines informativos. Este sitio es un proyecto independiente de aficionados y no está afiliado a ninguna liga, club ni federación.",
+            "Os nomes, escudos e logotipos das equipes pertencem aos seus proprietários e são exibidos apenas para identificar as equipes, com fins informativos. Este site é um projeto independente de fãs e não é afiliado a nenhuma liga, clube ou federação.",
+            "Nazwy, herby i logotypy zespołów należą do ich właścicieli i są pokazywane wyłącznie w celu identyfikacji zespołów, informacyjnie. Serwis jest niezależnym projektem kibiców i nie jest powiązany z żadną ligą, klubem ani federacją."],
     home_status: [
       "<b>Updates:</b> {0} refresh automatically every day; the World Cup (last edition {1}), European Championship ({2}) and Copa América ({3}) update when a new tournament is played.<br>Last data check: <b>{4}</b> · site built: <b>{5}</b>",
       "<b>Actualizaciones:</b> {0} se actualizan automáticamente cada día; el Mundial (última edición {1}), la Eurocopa ({2}) y la Copa América ({3}) se actualizan cuando se juega un torneo nuevo.<br>Última comprobación de datos: <b>{4}</b> · sitio generado: <b>{5}</b>",
@@ -128,6 +133,7 @@ window.I18N = {
       euro: {eyebrow: "Eurocopa de la UEFA", short: "Eurocopa", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Solo se incluyen las ediciones desde 1993: desde entonces el torneo tiene un formato estable (grupos, cuartos de final, semifinales, tercer puesto, final). Las ediciones anteriores eran ligas con formatos cambiantes y registros incompletos."},
       nl: {eyebrow: "Liga de Naciones de la UEFA", short: "Liga de Naciones"},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos los partidos de liga regular y playoffs desde 1917/18, una puntuación por franquicia (Quebec Nordiques y Colorado Avalanche son un solo equipo). K es 8 en la liga regular y crece en cada ronda de playoffs hasta 16 en la final de la Copa Stanley. Los empates (hasta 2004/05) son empates; una victoria en la prórroga o en los penaltis es una victoria completa y una derrota, una derrota completa. Los partidos de playoffs contra equipos de otras ligas (1918-26) no se valoran. La temporada 2004/05 se canceló."},
     },
     pt: {
       ucl: {eyebrow: "Liga dos Campeões da UEFA", short: "Liga dos Campeões"},
@@ -144,6 +150,7 @@ window.I18N = {
       euro: {eyebrow: "Eurocopa da UEFA", short: "Eurocopa", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Só estão incluídas as edições a partir de 1993: desde então o torneio tem um formato estável (grupos, quartas de final, semifinais, terceiro lugar, final). As edições anteriores eram ligas com formatos variáveis e registros incompletos."},
       nl: {eyebrow: "Liga das Nações da UEFA", short: "Liga das Nações"},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Todos os jogos da temporada regular e dos playoffs desde 1917/18, uma pontuação por franquia (Quebec Nordiques e Colorado Avalanche são uma só equipe). K é 8 na temporada regular e cresce a cada rodada dos playoffs até 16 na final da Stanley Cup. Empates (até 2004/05) são empates; uma vitória na prorrogação ou nos pênaltis é uma vitória completa e uma derrota, uma derrota completa. Jogos de playoffs contra equipes de outras ligas (1918-26) não são avaliados. A temporada 2004/05 foi cancelada."},
     },
     pl: {
       ucl: {eyebrow: "Liga Mistrzów UEFA", short: "Liga Mistrzów"},
@@ -160,6 +167,7 @@ window.I18N = {
       euro: {eyebrow: "Mistrzostwa Europy UEFA", short: "Mistrzostwa Europy", sub: "Europa"},
       copa: {eyebrow: "Copa América (1993 →)", short: "Copa América", note: "Uwzględniono tylko edycje od 1993 roku: od tego czasu turniej ma stały format (grupy, ćwierćfinały, półfinały, mecz o trzecie miejsce, finał). Wcześniejsze edycje były ligami o zmiennych formatach i niepełnych zapisach."},
       nl: {eyebrow: "Liga Narodów UEFA", short: "Liga Narodów"},
+      nhl: {eyebrow: "NHL (1917/18 →)", note: "Wszystkie mecze sezonu zasadniczego i play-offów od 1917/18, jeden ranking na franczyzę (Quebec Nordiques i Colorado Avalanche to jedna drużyna). K wynosi 8 w sezonie zasadniczym i rośnie z każdą rundą play-offów do 16 w finale Pucharu Stanleya. Remisy (do 2004/05) są remisami; zwycięstwo po dogrywce lub karnych to pełne zwycięstwo, a porażka to pełna porażka. Mecze play-offów z drużynami z innych lig (1918-26) nie są liczone. Sezon 2004/05 odwołano."},
     },
   },
   region: {

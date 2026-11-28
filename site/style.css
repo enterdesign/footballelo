@@ -184,3 +184,5 @@ footer{max-width:1080px;margin:0 auto;padding:6px 16px 44px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media (prefers-reduced-transparency:reduce){body::before,#tabs-bar{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+#legal{max-width:640px;margin:0 auto 10px;font:400 12px/1.5 var(--body);color:var(--mute)}

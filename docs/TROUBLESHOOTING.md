@@ -307,6 +307,17 @@ Poprzedni wygląd „gazetowy” jest w `site/style.classic.css` i działa na ty
 - Statyczne strony SEO (rankingi, zespoły) używają zawsze nowego wyglądu (`style.css`) i czcionki systemowej.
 - Dodanie ikony: weź plik z `@phosphor-icons/core` (npm), wklej zawartość `<svg>` jako `<symbol id="i-nazwa" viewBox="0 0 256 256">` do sprite'a.
 
+## 10e. NHL (ranking hokejowy)
+
+- Źródło: oficjalne API statystyk NHL (`https://api.nhle.com/stats/rest/en/game|team|franchise`, bez klucza). Kod: `scripts/nhl.py`, dane: `data/matches/nhl.json`, `data/teams_nhl.json`.
+- Zasady jak w piłce: start 1600, bez przewagi własnego lodu i bonusu za różnicę bramek. Wygrana po dogrywce/karnych to pełna wygrana, przegrana po dogrywce to pełna przegrana, remis (do 2004/05) to remis.
+- K: sezon zasadniczy 8, play-offy liczone od finału wstecz: finał 16, półfinał konferencji 14, druga runda 12, pierwsza runda 10, runda kwalifikacyjna 2020 – 8 (`data/phases.json`, klucz `nhl`).
+- Drużyny to franczyzy (Quebec Nordiques = Colorado Avalanche). API przypisuje pierwsze Winnipeg Jets (1979–96) do franczyzy z 2011 roku – poprawia to `FRANCHISE_FIX` w `nhl.py`.
+- Mecze play-offów z drużynami spoza NHL (1918–26) nie są liczone; sezon 2004/05 został odwołany.
+- Codzienna synchronizacja odświeża dwa ostatnie sezony; sezon jest zastępowany tylko gdy świeża kopia ma co najmniej tyle meczów co zapisana.
+- Logotypy (`assets.nhle.com`) mają tylko aktywne franczyzy; reszta ma monogramy. Jeśli CDN przestanie działać, aplikacja sama pokazuje monogramy. W stopce jest zastrzeżenie, że nazwy i logotypy służą wyłącznie informacji.
+- Strony zespołów (`/teams/`) dla NHL na razie nie powstają – tylko statyczna strona rankingu.
+
 ## 11. Co w razie wątpliwości
 
 Opisz problem w Claude Code razem z linkiem do czerwonego przebiegu lub issue – wszystkie skrypty mają testy

@@ -32,6 +32,7 @@ import england
 import germany
 import spain
 import france
+import nhl
 import italy
 import footballdata
 import import_ekstraklasa
@@ -120,6 +121,17 @@ def refresh_ekstraklasa(recent=2):
             print(f"Ekstraklasa {label}: fresh copy has fewer matches ({len(ms)} < {len(stored)}); kept stored")
     matches.sort(key=lambda m: m["season"])
     return matches
+
+
+def refresh_nhl():
+    """NHL: the latest two seasons from the official stats API (stored seasons are only replaced by a copy with at least as many matches)."""
+    old = load_old("nhl")
+    try:
+        teams, _ = nhl.fetch_teams()
+    except Exception as e:
+        print(f"NHL API failed ({e}); keeping stored data")
+        return old
+    return nhl.refresh(old, teams)
 
 
 def refresh_internationals():
@@ -248,6 +260,7 @@ def main():
     it = with_current_season(old, it, "SA", footballdata.PL_STAGES, canon_for("teams_italy.json"))
 
     ekstraklasa = refresh_ekstraklasa()
+    nhl_matches = refresh_nhl()
     intl = refresh_internationals()
     for k, v in intl.items():
         dump(DATA / f"matches/{k}.json", v)
@@ -255,6 +268,7 @@ def main():
     for k, v in refresh_uefa().items():
         dump(DATA / f"matches/{k}.json", v)
     dump(DATA / "matches/ekstraklasa.json", ekstraklasa)
+    dump(DATA / "matches/nhl.json", nhl_matches)
     dump(DATA / "matches/wc.json", wc)
     dump(DATA / "matches/ucl.json", ucl)
     dump(DATA / "matches/pl.json", pl)
@@ -263,13 +277,13 @@ def main():
     dump(DATA / "matches/france.json", fr)
     dump(DATA / "matches/italy.json", it)
     # heartbeat: shown on the home page, and the daily commit keeps the schedule alive
-    counts = {"ucl": len(ucl), "wc": len(wc), "pl": len(pl), "bundesliga": len(bl), "spain": len(es), "france": len(fr), "italy": len(it), "ekstraklasa": len(ekstraklasa), "nl": len(nl),
+    counts = {"ucl": len(ucl), "wc": len(wc), "pl": len(pl), "bundesliga": len(bl), "spain": len(es), "france": len(fr), "italy": len(it), "ekstraklasa": len(ekstraklasa), "nl": len(nl), "nhl": len(nhl_matches),
               "euro": len(intl["euro"]), "copa": len(intl["copa"]),
               "el": len(load_old("el")), "conf": len(load_old("conf"))}
     dump(DATA / "sync.json", {"synced": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                               "feeds": feed_changes(counts)})
     print(f"world cup: {len(wc)}, champions league: {len(ucl)}, premier league: {len(pl)}, bundesliga: {len(bl)}, la liga: {len(es)}, ligue 1: {len(fr)}, serie a: {len(it)}, "
-          f"ekstraklasa: {len(ekstraklasa)}, nations league: {len(nl)}, euro: {len(intl['euro'])}, copa: {len(intl['copa'])} matches")
+          f"ekstraklasa: {len(ekstraklasa)}, nhl: {len(nhl_matches)}, nations league: {len(nl)}, euro: {len(intl['euro'])}, copa: {len(intl['copa'])} matches")
 
 
 if __name__ == "__main__":

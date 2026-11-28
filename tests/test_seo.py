@@ -68,7 +68,7 @@ class Seo(unittest.TestCase):
             self.assertEqual(h.count('data-l="'), 4)
         for lang in seo.LANGS:
             self.assertIn(f"{seo.home_url(lang)}</loc>", seo.sitemap())
-        self.assertEqual(seo.sitemap().count("<loc>"), 4 * 15)
+        self.assertEqual(seo.sitemap().count("<loc>"), 4 * 16)
 
     def test_every_ranking_is_linked_from_the_home_page_and_listed_in_the_sitemap(self):
         index = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
