@@ -13,6 +13,7 @@ const INTL = lnk("https://github.com/martj42/international_results", "internatio
 const WIKI_LINK = lnk("https://en.wikipedia.org", L("wiki_en"));
 const WIKI = `${WIKI_LINK} (CC BY-SA)`;
 const WIKI_OPENFOOTBALL = `${lnk("https://github.com/openfootball", "openfootball")}, football-data.org ${L("and")} ${WIKI_LINK}`;
+const NHL_SRC = lnk("https://api.nhle.com/stats/rest/en/game", "NHL statistics API");
 const COMPS = {
   ucl: {file: "data/ucl.json", c1: "#0b1d4d", c2: "#2147a8", img: "img/ucl.jpg", eyebrow: "UEFA Champions League", noun: "Clubs", period: "Seasons", live: "updated daily",
         group: t => t.code, groupLabel: t => t.country, first: "1992/93"},
@@ -50,6 +51,9 @@ const COMPS = {
   nl:  {file: "data/nl.json", c1: "#312e81", c2: "#4f46e5", img: "img/home.jpg", eyebrow: "UEFA Nations League", noun: "Nations", period: "Editions", live: "updated daily",
         group: t => t.division, groupLabel: t => `Division ${t.division}`, first: "2018/19", flags: true,
         source: INTL},
+  nhl: {file: "data/nhl.json", c1: "#0b1d3a", c2: "#2a5d9f", img: "img/home.jpg", eyebrow: "NHL (1917/18 →)", short: "NHL", noun: "Teams", period: "Seasons", live: "updated daily",
+        group: t => t.country, groupLabel: t => t.country, first: "1917/18", section: "na", source: NHL_SRC,
+        note: "Every regular-season and playoff game since 1917/18, one rating per franchise (Quebec Nordiques and Colorado Avalanche are one team). K is 8 in the regular season and grows with every playoff round to 16 in the Stanley Cup Final. Ties (until 2004/05) are draws; a win in overtime or a shoot-out is a full win and a loss a full loss. Playoff games against teams of other leagues (1918-26) are not rated. The 2004/05 season was cancelled."},
 };
 // Language overrides of the competition cards (names, notes, country line, nouns), see i18n.js
 if (LANG !== "en") {
@@ -128,6 +132,7 @@ function parseHash() {
 }
 // Static texts and the language switch (it keeps the current route: the same ranking and tab in the other language)
 function chrome() {
+  const legal = $("legal"); if (legal) legal.textContent = L("legal");
   const back = document.querySelector(".back-link"); if (back) back.textContent = L("all_rankings");
   const up = LANG === "en" ? "" : "../";
   document.querySelectorAll("#lang a").forEach(a => {
@@ -174,9 +179,9 @@ async function recentHtml() {
 }
 // ── home tiles: favourites + order, saved only in this browser (localStorage) ──────────────
 const LAYOUT_KEY = "elo.layout.v1";
-const GROUPS = ["intl", "uefa", "national"];
-const groupOf = k => (COMPS[k].flags ? "intl" : COMPS[k].domestic ? "national" : "uefa");
-const SEC_KEY = {intl: "sec_intl", uefa: "sec_uefa", national: "sec_national"};
+const GROUPS = ["intl", "uefa", "national", "na"];
+const groupOf = k => COMPS[k].section || (COMPS[k].flags ? "intl" : COMPS[k].domestic ? "national" : "uefa");
+const SEC_KEY = {intl: "sec_intl", uefa: "sec_uefa", national: "sec_national", na: "sec_na"};
 let layout = {fav: [], order: {}}, editing = false;
 try {
   const saved = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "null");

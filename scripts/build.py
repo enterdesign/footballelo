@@ -37,6 +37,7 @@ COMPS = {
     "nl": {"teams": "teams_nl.json", "period": "season", "title": "UEFA Nations League"},
     "euro": {"teams": "teams_euro.json", "period": "year", "title": "UEFA European Championship"},
     "copa": {"teams": "teams_copa.json", "period": "year", "title": "Copa América (1993 →)"},
+    "nhl": {"teams": "teams_nhl.json", "period": "season", "title": "NHL (1917/18 →)"},
 }
 
 
