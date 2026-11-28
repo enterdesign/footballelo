@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: probe-seriea
-      - name: NHL audit
+      - name: Collect NHL games
         run: |
           mkdir -p probe
           python3 - <<'PY'
@@ -29,44 +29,24 @@ jobs:
           B = "https://api.nhle.com/stats/rest/en/"
           teams = get(B + "team?limit=-1")["data"]; fr = get(B + "franchise?limit=-1")["data"]
           json.dump(teams, open("probe/nhl_teams.json", "w")); json.dump(fr, open("probe/nhl_franchises.json", "w"))
-          print("teams", len(teams), "franchises", len(fr))
           tid = {t["id"]: t for t in teams}
-          allg, report = [], []
-          typ_all, per_all, state_all = collections.Counter(), collections.Counter(), collections.Counter()
+          allg, ghost = [], collections.Counter()
           for y in range(1917, 2027):
               s = int(f"{y}{y+1}")
-              r = get(B + f"game?limit=-1&cayenneExp=season={s}")
-              data = r["data"]
-              if len(data) != r.get("total"): print("  !! total mismatch", s, len(data), r.get("total"))
-              if not data: report.append((s, "no games")); time.sleep(0.15); continue
-              types = collections.Counter(g["gameType"] for g in data)
-              reg = [g for g in data if g["gameType"] == 2]; po = [g for g in data if g["gameType"] == 3]
-              nos = [g for g in data if g["gameType"] in (2, 3) and (g.get("homeScore") is None or g.get("visitingScore") is None)]
-              ties = [g for g in reg if g.get("homeScore") is not None and g["homeScore"] == g["visitingScore"]]
-              unknown = {g["homeTeamId"] for g in data if g["gameType"] in (2, 3) and g["homeTeamId"] not in tid} | {g["visitingTeamId"] for g in data if g["gameType"] in (2, 3) and g["visitingTeamId"] not in tid}
-              teams_s = {g["homeTeamId"] for g in reg} | {g["visitingTeamId"] for g in reg}
-              try:
-                  sm = get(B + f"team/summary?limit=-1&cayenneExp=seasonId={s}%20and%20gameTypeId=2")["data"]
-                  gp = sum(x.get("gamesPlayed", 0) for x in sm) / 2
-              except Exception as e:
-                  gp = None
-              pers = collections.Counter(g.get("period") for g in reg)
-              for g in data:
-                  typ_all[g["gameType"]] += 1; state_all[g.get("gameStateId")] += 1
-              report.append((s, dict(types), len(reg), gp, len(po), len(nos), len(ties), len(teams_s), sorted(unknown), dict(pers)))
+              data = get(B + f"game?limit=-1&cayenneExp=season={s}")["data"]
               for g in data:
                   if g["gameType"] in (2, 3):
                       allg.append([g["id"], g["gameDate"], s, g["gameType"], g["homeTeamId"], g["homeScore"], g["visitingTeamId"], g["visitingScore"], g.get("period"), g.get("gameStateId")])
+                      for k in ("homeTeamId", "visitingTeamId"):
+                          if g[k] not in tid: ghost[(s, g[k])] += 1
               time.sleep(0.2)
           json.dump(allg, open("probe/nhl_games.json", "w"), separators=(",", ":"))
-          print("TOTAL regular+playoff games", len(allg), " types", dict(typ_all), " states", dict(state_all))
-          print("season | types | regular | summaryGP | playoffs | noScore | ties | teams | unknownTeams | periods(regular)")
-          for row in report: print(row)
-          ids = collections.Counter(g[0] for g in allg); print("duplicate ids:", sum(1 for v in ids.values() if v > 1))
-          # franchise continuity: teams grouped by franchise
+          print("games", len(allg))
+          print("teams not in the team table (playoff opponents from other leagues):", sorted(ghost.items()))
           by = collections.defaultdict(list)
-          for t in teams: by[t["franchiseId"]].append(t["fullName"] + "(" + str(t["id"]) + ")")
-          for k, v in sorted(by.items()): print("franchise", k, v)
+          for t in teams: by[str(t["franchiseId"])].append(f'{t["fullName"]}({t["id"]},{t["triCode"]})')
+          for k, v in sorted(by.items(), key=lambda kv: (kv[0] == "None", int(kv[0]) if kv[0].isdigit() else 0)): print("franchise", k, v)
+          print("franchise names:", [(f["id"], f["fullName"]) for f in fr])
           PY
           ls -la probe
       - name: Commit the collected data
