@@ -7,23 +7,51 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: New sitemaps and hub pages
+      - name: Candidate NBA and NHL data sources
         run: |
-          B=https://enterdesign.github.io/footballelo
-          GB='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-          for f in sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-teams.xml; do
-            curl -s -A "$GB" -o /tmp/s.xml -w "$f HTTP %{http_code} %{content_type} " "$B/$f"
-            echo "locs=$(grep -o '<loc>' /tmp/s.xml | wc -l)"
-          done
-          curl -s "$B/sitemap-index.xml" | head -c 500; echo
-          for p in teams/ es/equipos/ pt/equipes/ pl/druzyny/; do
-            code=$(curl -s -o /tmp/h.html -w '%{http_code}' "$B/$p")
-            echo "$code | $p | $(grep -o '<title>[^<]*' /tmp/h.html | sed 's/<title>//') | links: $(grep -o '<li><a' /tmp/h.html | wc -l)"
-          done
-          echo "home links to the hub: $(curl -s $B/ | grep -c 'href=\"teams/\"')"
-          echo "es home links to the hub: $(curl -s $B/es/ | grep -c 'href=\"equipos/\"')"
-          bad=0; n=0
-          for u in $(curl -s $B/sitemap-teams.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | awk 'NR%12==1'); do
-            c=$(curl -s -o /dev/null -w '%{http_code}' "$u"); n=$((n+1)); [ "$c" != 200 ] && { bad=$((bad+1)); echo "non-200 $c $u"; }
-          done
-          echo "sampled team urls: $n, non-200: $bad"
+          get() { curl -s -L -m 40 -A 'Mozilla/5.0' -o "$2" -w "$1 HTTP %{http_code} size %{size_download}\n" "$1"; }
+          echo "--- candidate files"
+          get https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv /tmp/nba538.csv
+          get https://projects.fivethirtyeight.com/nba-model/nba_elo.csv /tmp/nba_latest.csv
+          get https://projects.fivethirtyeight.com/nhl-api/nhl_elo.csv /tmp/nhl538.csv
+          get https://raw.githubusercontent.com/fivethirtyeight/data/master/nhl-forecasts/nhl_elo.csv /tmp/nhl538b.csv
+          echo "--- live and official sources"
+          get https://api-web.nhle.com/v1/schedule/2026-11-27 /tmp/nhl_sched.json
+          get https://api-web.nhle.com/v1/score/2026-11-27 /tmp/nhl_score.json
+          get https://api-web.nhle.com/v1/club-schedule-season/BOS/19171918 /tmp/nhl_old.json
+          get https://api-web.nhle.com/v1/club-schedule-season/MTL/19301931 /tmp/nhl_old2.json
+          get https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json /tmp/nba_sched.json
+          get "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261127" /tmp/espn_nba.json
+          get "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261127" /tmp/espn_nhl.json
+          python3 - <<'PY'
+          import csv, collections, json, os
+          def csvinfo(path, label):
+              if not os.path.exists(path) or os.path.getsize(path) < 1000 or open(path, errors="ignore").read(40).lstrip().startswith("<"):
+                  print(label, "-> not usable"); return
+              rows = list(csv.DictReader(open(path, encoding="utf-8", errors="ignore")))
+              print(label, "rows", len(rows), "columns", list(rows[0].keys())[:30])
+              datec = next((c for c in rows[0] if c in ("date", "date_game")), None)
+              seasonc = next((c for c in rows[0] if c in ("season", "year_id")), None)
+              playc = next((c for c in rows[0] if "playoff" in c), None)
+              copyc = "_iscopy" if "_iscopy" in rows[0] else None
+              ds = sorted(r[datec] for r in rows if r.get(datec)) if datec else []
+              print("   dates", ds[:1], "to", ds[-1:], " seasons", len({r[seasonc] for r in rows}) if seasonc else "?")
+              if playc: print("   playoff values", collections.Counter(r[playc] for r in rows).most_common(5))
+              g = [r for r in rows if not copyc or r[copyc] == "0"]
+              if seasonc:
+                  per = collections.Counter(r[seasonc] for r in g)
+                  ys = sorted(per, key=lambda x: int(x) if x.isdigit() else 0)
+                  print("   games (one row per game) by season, first 4 / last 4:", [(y, per[y]) for y in ys[:4]], [(y, per[y]) for y in ys[-4:]])
+          csvinfo("/tmp/nba538.csv", "NBA 538 historical")
+          csvinfo("/tmp/nba_latest.csv", "NBA 538 latest")
+          csvinfo("/tmp/nhl538.csv", "NHL 538 (api)")
+          csvinfo("/tmp/nhl538b.csv", "NHL 538 (github)")
+          for f in ("nhl_sched", "nhl_score", "nhl_old", "nhl_old2", "nba_sched", "espn_nba", "espn_nhl"):
+              p = f"/tmp/{f}.json"
+              try:
+                  d = json.load(open(p)); print(f, "json keys", list(d)[:8], "len", len(json.dumps(d)))
+                  if f == "nhl_old": print("   NHL 1917-18 BOS games:", len(d.get("games", [])), (d.get("games") or [None])[0])
+                  if f == "nhl_old2": print("   NHL 1930-31 MTL games:", len(d.get("games", [])))
+              except Exception as e:
+                  print(f, "not json:", str(e)[:50], open(p, errors="ignore").read(80).replace("\n", " "))
+          PY
