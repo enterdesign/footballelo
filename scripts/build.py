@@ -38,6 +38,7 @@ COMPS = {
     "euro": {"teams": "teams_euro.json", "period": "year", "title": "UEFA European Championship"},
     "copa": {"teams": "teams_copa.json", "period": "year", "title": "Copa América (1993 →)"},
     "nhl": {"teams": "teams_nhl.json", "period": "season", "title": "NHL (1917/18 →)"},
+    "nba": {"teams": "teams_nba.json", "period": "season", "title": "NBA (1946/47 →)"},
 }
 
 

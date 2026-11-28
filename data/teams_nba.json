@@ -1,0 +1,272 @@
+{
+ "Atlanta Hawks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "ATL",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+  "note": "Also Tri-Cities Blackhawks 1949-51, Milwaukee Hawks 1951-55, St. Louis Hawks 1955-68"
+ },
+ "Boston Celtics": {
+  "aliases": [],
+  "country": "United States",
+  "code": "BOS",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
+ },
+ "Brooklyn Nets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "BKN",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+  "note": "Also New Jersey Nets 1977-2012"
+ },
+ "Charlotte Hornets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CHA",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+  "note": "Also Charlotte Hornets 1988-2002, Charlotte Bobcats 2004-14"
+ },
+ "Chicago Bulls": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CHI",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
+ },
+ "Cleveland Cavaliers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CLE",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
+ },
+ "Dallas Mavericks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "DAL",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
+ },
+ "Denver Nuggets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "DEN",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+ },
+ "Detroit Pistons": {
+  "aliases": [],
+  "country": "United States",
+  "code": "DET",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+  "note": "Also Fort Wayne Pistons 1948-57"
+ },
+ "Golden State Warriors": {
+  "aliases": [],
+  "country": "United States",
+  "code": "GS",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+  "note": "Also Philadelphia Warriors 1946-62, San Francisco Warriors 1962-71"
+ },
+ "Houston Rockets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "HOU",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+  "note": "Also San Diego Rockets 1967-71"
+ },
+ "Indiana Pacers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "IND",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
+ },
+ "LA Clippers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "LAC",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+  "note": "Also Buffalo Braves 1970-78, San Diego Clippers 1978-84, Los Angeles Clippers 1984-2024"
+ },
+ "Los Angeles Lakers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "LAL",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+  "note": "Also Minneapolis Lakers 1947-60"
+ },
+ "Memphis Grizzlies": {
+  "aliases": [],
+  "country": "United States",
+  "code": "MEM",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+  "note": "Also Vancouver Grizzlies 1995-2001"
+ },
+ "Miami Heat": {
+  "aliases": [],
+  "country": "United States",
+  "code": "MIA",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
+ },
+ "Milwaukee Bucks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "MIL",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
+ },
+ "Minnesota Timberwolves": {
+  "aliases": [],
+  "country": "United States",
+  "code": "MIN",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
+ },
+ "New Orleans Pelicans": {
+  "aliases": [],
+  "country": "United States",
+  "code": "NO",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+  "note": "Also New Orleans Hornets 2002-13, Oklahoma City Hornets 2005-07"
+ },
+ "New York Knicks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "NY",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
+ },
+ "Oklahoma City Thunder": {
+  "aliases": [],
+  "country": "United States",
+  "code": "OKC",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+  "note": "Also Seattle SuperSonics 1967-2008"
+ },
+ "Orlando Magic": {
+  "aliases": [],
+  "country": "United States",
+  "code": "ORL",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
+ },
+ "Philadelphia 76ers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PHI",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+  "note": "Also Syracuse Nationals 1949-63"
+ },
+ "Phoenix Suns": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PHX",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+ },
+ "Portland Trail Blazers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "POR",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+ },
+ "Sacramento Kings": {
+  "aliases": [],
+  "country": "United States",
+  "code": "SAC",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+  "note": "Also Rochester Royals 1948-57, Cincinnati Royals 1957-72, Kansas City-Omaha Kings 1972-85, Kansas City Kings 1975-85"
+ },
+ "San Antonio Spurs": {
+  "aliases": [],
+  "country": "United States",
+  "code": "SA",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+ },
+ "Toronto Raptors": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "TOR",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+ },
+ "Utah Jazz": {
+  "aliases": [],
+  "country": "United States",
+  "code": "UTAH",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+  "note": "Also New Orleans Jazz 1974-79"
+ },
+ "Washington Wizards": {
+  "aliases": [],
+  "country": "United States",
+  "code": "WSH",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+  "note": "Also Chicago Packers 1961-63, Chicago Zephyrs 1962-63, Baltimore Bullets 1963-73, Capital Bullets 1973-74, Washington Bullets 1974-97"
+ },
+ "Toronto Huskies": {
+  "aliases": [],
+  "country": "Canada",
+  "code": "TOR"
+ },
+ "Chicago Stags": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CHI"
+ },
+ "Detroit Falcons": {
+  "aliases": [],
+  "country": "United States",
+  "code": "DET"
+ },
+ "Washington Capitols": {
+  "aliases": [],
+  "country": "United States",
+  "code": "WAS"
+ },
+ "Providence Steamrollers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PRO"
+ },
+ "St. Louis Bombers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "ST."
+ },
+ "Pittsburgh Ironmen": {
+  "aliases": [],
+  "country": "United States",
+  "code": "PIT"
+ },
+ "Cleveland Rebels": {
+  "aliases": [],
+  "country": "United States",
+  "code": "CLE"
+ },
+ "Baltimore Bullets (1944-54)": {
+  "aliases": [],
+  "country": "United States",
+  "code": "BAL"
+ },
+ "Indianapolis Jets": {
+  "aliases": [],
+  "country": "United States",
+  "code": "IND"
+ },
+ "Denver Nuggets (1949-50)": {
+  "aliases": [],
+  "country": "United States",
+  "code": "DEN"
+ },
+ "Indianapolis Olympians": {
+  "aliases": [],
+  "country": "United States",
+  "code": "IND"
+ },
+ "Sheboygan Red Skins": {
+  "aliases": [],
+  "country": "United States",
+  "code": "SHE"
+ },
+ "Waterloo Hawks": {
+  "aliases": [],
+  "country": "United States",
+  "code": "WAT"
+ },
+ "Anderson Packers": {
+  "aliases": [],
+  "country": "United States",
+  "code": "AND"
+ }
+}

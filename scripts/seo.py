@@ -15,28 +15,28 @@ BASE = "https://enterdesign.github.io/footballelo/"
 LANGS = ("en", "es", "pt", "pl")
 SLUGS = {"wc": "world-cup", "euro": "european-championship", "copa": "copa-america", "nl": "nations-league",
          "ucl": "champions-league", "el": "europa-league", "conf": "conference-league",
-         "uefa": "uefa-club-competitions", "pl": "premier-league", "ekstraklasa": "ekstraklasa", "bundesliga": "bundesliga", "spain": "la-liga", "france": "ligue-1", "italy": "serie-a", "nhl": "nhl"}
+         "uefa": "uefa-club-competitions", "pl": "premier-league", "ekstraklasa": "ekstraklasa", "bundesliga": "bundesliga", "spain": "la-liga", "france": "ligue-1", "italy": "serie-a", "nhl": "nhl", "nba": "nba"}
 LEAGUES = {"pl": "premier-league", "ekstraklasa": "ekstraklasa", "bundesliga": "bundesliga", "spain": "la-liga", "france": "ligue-1", "italy": "serie-a"}
 SLUGS_BY = {
     "en": SLUGS,
     "es": {"wc": "copa-del-mundo", "euro": "eurocopa", "copa": "copa-america", "nl": "liga-de-naciones", "ucl": "liga-de-campeones",
-           "el": "liga-europa", "conf": "liga-conferencia", "uefa": "competiciones-uefa-de-clubes", **LEAGUES, "nhl": "nhl"},
+           "el": "liga-europa", "conf": "liga-conferencia", "uefa": "competiciones-uefa-de-clubes", **LEAGUES, "nhl": "nhl", "nba": "nba"},
     "pt": {"wc": "copa-do-mundo", "euro": "eurocopa", "copa": "copa-america", "nl": "liga-das-nacoes", "ucl": "liga-dos-campeoes",
-           "el": "liga-europa", "conf": "liga-conferencia", "uefa": "competicoes-de-clubes-da-uefa", **LEAGUES, "nhl": "nhl"},
+           "el": "liga-europa", "conf": "liga-conferencia", "uefa": "competicoes-de-clubes-da-uefa", **LEAGUES, "nhl": "nhl", "nba": "nba"},
     "pl": {"wc": "mistrzostwa-swiata", "euro": "mistrzostwa-europy", "copa": "copa-america", "nl": "liga-narodow", "ucl": "liga-mistrzow",
-           "el": "liga-europy", "conf": "liga-konferencji", "uefa": "rozgrywki-klubowe-uefa", **LEAGUES, "nhl": "nhl"},
+           "el": "liga-europy", "conf": "liga-konferencji", "uefa": "rozgrywki-klubowe-uefa", **LEAGUES, "nhl": "nhl", "nba": "nba"},
 }
 # names of the rankings in each language (titles, navigation)
 SHORT = {
     "es": {"wc": "Mundial de fútbol (Copa del Mundo)", "euro": "Eurocopa", "copa": "Copa América", "nl": "Liga de Naciones",
            "ucl": "Liga de Campeones", "el": "Liga Europa", "conf": "Liga Conferencia", "uefa": "competiciones UEFA de clubes",
-           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL"},
+           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL", "nba": "NBA"},
     "pt": {"wc": "Copa do Mundo (Mundial)", "euro": "Eurocopa", "copa": "Copa América", "nl": "Liga das Nações",
            "ucl": "Liga dos Campeões", "el": "Liga Europa", "conf": "Liga Conferência", "uefa": "competições de clubes da UEFA",
-           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL"},
+           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL", "nba": "NBA"},
     "pl": {"wc": "Mistrzostwa świata", "euro": "Mistrzostwa Europy", "copa": "Copa América", "nl": "Liga Narodów",
            "ucl": "Liga Mistrzów", "el": "Liga Europy", "conf": "Liga Konferencji", "uefa": "rozgrywki klubowe UEFA",
-           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL"},
+           "pl": "Premier League", "ekstraklasa": "Ekstraklasa", "bundesliga": "Bundesliga", "spain": "La Liga", "france": "Ligue 1", "italy": "Serie A", "nhl": "NHL", "nba": "NBA"},
 }
 # shorter names for the titles where the navigation name is long
 TITLE_SHORT = {"es": {"uefa": "clubes de la UEFA"}, "pt": {"uefa": "clubes da UEFA"}}
@@ -56,6 +56,17 @@ HOCKEY = {
     "pl": {"sport": ("piłki nożnej", "hokeja na lodzie"), "noun": "zespołów",
            "how": "Każdy zespół zaczyna od 1600 punktów. Po każdym meczu R ← R + K × (S − E), gdzie E = 1 / (1 + 10^((R<sub>rywala</sub> − R) / 400)), a S to 1 za zwycięstwo, 0,5 za remis i 0 za porażkę. Zwycięstwo po dogrywce lub w karnych to pełne zwycięstwo, a porażka to pełna porażka. Współczynniki K według etapu: {ks}."},
 }
+BASKETBALL = {
+    "en": {"sport": ("football", "basketball"), "noun": "teams",
+           "how": "Every team starts at 1600. After each game R ← R + K × (S − E), where E = 1 / (1 + 10^((R<sub>opponent</sub> − R) / 400)) and S is 1 for a win and 0 for a loss (there are no ties). A win in overtime is a full win and a loss a full loss. K-factors by stage: {ks}."},
+    "es": {"sport": ("fútbol", "baloncesto"), "noun": "equipos",
+           "how": "Todos los equipos empiezan con 1600 puntos. Tras cada partido: R ← R + K × (S − E), donde E = 1 / (1 + 10^((R<sub>rival</sub> − R) / 400)) y S es 1 por victoria y 0 por derrota (no hay empates). Una victoria en la prórroga es una victoria completa y una derrota, una derrota completa. Factores K por fase: {ks}."},
+    "pt": {"sport": ("futebol", "basquete"), "noun": "equipes",
+           "how": "Todas as equipes começam com 1600 pontos. Após cada jogo: R ← R + K × (S − E), onde E = 1 / (1 + 10^((R<sub>adversário</sub> − R) / 400)) e S é 1 por vitória e 0 por derrota (não há empates). Uma vitória na prorrogação é uma vitória completa e uma derrota, uma derrota completa. Fatores K por fase: {ks}."},
+    "pl": {"sport": ("piłki nożnej", "koszykówki"), "noun": "zespołów",
+           "how": "Każdy zespół zaczyna od 1600 punktów. Po każdym meczu R ← R + K × (S − E), gdzie E = 1 / (1 + 10^((R<sub>rywala</sub> − R) / 400)), a S to 1 za zwycięstwo i 0 za porażkę (nie ma remisów). Zwycięstwo po dogrywce to pełne zwycięstwo, a porażka to pełna porażka. Współczynniki K według etapu: {ks}."},
+}
+SPORTS = {"nhl": HOCKEY, "nba": BASKETBALL}
 LEGAL = {"en": "Team names and logos belong to their owners and are used for information only. This is an independent fan project, not affiliated with any league or club.",
          "es": "Los nombres y logotipos de los equipos pertenecen a sus propietarios y se usan solo con fines informativos. Proyecto independiente de aficionados, sin afiliación a ninguna liga o club.",
          "pt": "Os nomes e logotipos das equipes pertencem aos seus proprietários e são usados apenas para fins informativos. Projeto independente de fãs, sem afiliação a qualquer liga ou clube.",
@@ -63,10 +74,10 @@ LEGAL = {"en": "Team names and logos belong to their owners and are used for inf
 
 
 def hockey(key, lang, text):
-    """Swaps the football wording for ice hockey on the NHL pages."""
-    if key != "nhl":
+    """Swaps the football wording for ice hockey / basketball on the NHL and NBA pages."""
+    if key not in SPORTS:
         return text
-    a, b = HOCKEY[lang]["sport"]
+    a, b = SPORTS[key][lang]["sport"]
     return text.replace(a, b)
 TOP = 50
 e = html.escape
@@ -159,7 +170,7 @@ def describe(d, key):
     if key == "uefa":
         return (f"UEFA ELO ranking of clubs: one ELO rating across the Champions League, Europa League and Conference League "
                 f"({n} clubs, {m} matches from {first} to {last}). Top now: {top}. Updated daily.")
-    noun = "national teams" if key in NATIONS else HOCKEY["en"]["noun"] if key == "nhl" else "clubs"
+    noun = "national teams" if key in NATIONS else SPORTS[key]["en"]["noun"] if key in SPORTS else "clubs"
     return (f"{d['title']} ELO ranking: ratings of {n} {noun} from {first} to {last}, "
             f"{m} matches rated. Top now: {top}. Updated daily.")
 
@@ -199,26 +210,26 @@ def page(key, d, lang="en", team_links=None):
         desc = describe(d, key)
         title = f"{PAREN.sub('', d['title']).strip()} ELO ranking"                 # no "(First Division 1888–1992)" in titles: they get cut by Google
         full_title = EN_TITLES[key].format(first=first) if key in EN_TITLES else hockey(key, "en", f"{title} – football ELO since {first}")
-        noun = "national teams" if key in NATIONS else HOCKEY["en"]["noun"] if key == "nhl" else "clubs"
+        noun = "national teams" if key in NATIONS else SPORTS[key]["en"]["noun"] if key in SPORTS else "clubs"
         nav_names = {k: s.replace("-", " ").title() for k, s in SLUGS.items()}
         about = hockey(key, "en", f"This is a football ELO ranking of {n} {noun}, rated match by match from {e(first)} to {e(last)} ({m} matches). "
                  "Every team has one continuous ELO rating, so the numbers can be compared across seasons. The ranking is rebuilt from the full "
                  "match history and refreshed daily. In the interactive version you can see the rating history of each team, its all-time high "
                  "rating, season-by-season changes, every match with the rating after it, and head-to-head comparisons.")
-        how = HOCKEY["en"]["how"].format(ks=ks) if key == "nhl" else ("Every team starts at 1600. After each match R ← R + K × (S − E), where E = 1 / (1 + 10^((R<sub>opponent</sub> − R) / 400)) and S is 1 "
+        how = SPORTS[key]["en"]["how"].format(ks=ks) if key in SPORTS else ("Every team starts at 1600. After each match R ← R + K × (S − E), where E = 1 / (1 + 10^((R<sub>opponent</sub> − R) / 400)) and S is 1 "
                "for a win, 0.5 for a draw, 0 for a loss. A match decided on penalties counts as a win for the shoot-out winner. "
                f"K-factors by stage: {ks}.")
         open_href, css = f"../#{key}", "../style.css"
     else:
         short = TITLE_SHORT.get(lang, {}).get(key) or PAREN.sub("", SHORT[lang][key]).strip()
-        noun = HOCKEY[lang]["noun"] if key == "nhl" else t["nouns"][1 if key in NATIONS else 0]
+        noun = SPORTS[key][lang]["noun"] if key in SPORTS else t["nouns"][1 if key in NATIONS else 0]
         title = t["title"].format(short=short)
         full_title = hockey(key, lang, t["full_title"].format(title=title, first=first))
         top = ", ".join(f"{x['name']} ({x['elo']})" for x in d["teams"][:3])
         desc = hockey(key, lang, t["desc"].format(short=short, n=n, noun=noun, first=first, last=last, m=m, top=top))
         nav_names = SHORT[lang]
         about = hockey(key, lang, t["about"].format(n=n, noun=noun, first=e(first), last=e(last), m=m))
-        how = HOCKEY[lang]["how"].format(ks=ks) if key == "nhl" else t["how"].format(ks=ks)
+        how = SPORTS[key][lang]["how"].format(ks=ks) if key in SPORTS else t["how"].format(ks=ks)
         open_href, css = f"../#{key}", "../../style.css"       # the app of that language is es/index.html etc.
     slugs = SLUGS_BY[lang]
     switch = " · ".join(f'<a href="{url_of(key, l)}" hreflang="{l}" lang="{l}">{TX[l]["name"]}</a>' for l in LANGS if l != lang)
@@ -282,7 +293,7 @@ def shell(index_html, lang):
     nav = (f'<nav id="seo-links" aria-label="{e(t["aria"])}" style="max-width:960px;margin:0 auto;padding:0 16px 10px;font:400 13px var(--body);color:var(--mute)">Rankings: '
            + " · ".join(f'<a href="rankings/{SLUGS_BY[lang][k]}.html">{e(SHORT[lang][k])}</a>' for k in SLUGS_BY[lang])
            + f' · <a href="{_hub_dir(lang)}/">{e(_hub_nav(lang))}</a> · {others}</nav>')
-    subtitle = " · ".join(SHORT[lang][k].split(" (")[0] for k in ("wc", "euro", "copa", "nl", "ucl", "el", "conf", "uefa", "pl", "ekstraklasa", "bundesliga", "spain", "france", "italy", "nhl"))
+    subtitle = " · ".join(SHORT[lang][k].split(" (")[0] for k in ("wc", "euro", "copa", "nl", "ucl", "el", "conf", "uefa", "pl", "ekstraklasa", "bundesliga", "spain", "france", "italy", "nhl", "nba"))
     reps = [
         (r'<html lang="en">', f'<html lang="{lang}">'),
         (r"<title>.*?</title>", f"<title>{e(t['shell_title'])}</title>"),

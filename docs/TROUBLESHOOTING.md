@@ -318,6 +318,16 @@ Poprzedni wygląd „gazetowy” jest w `site/style.classic.css` i działa na ty
 - Logotypy (`assets.nhle.com`) mają tylko aktywne franczyzy; reszta ma monogramy. Jeśli CDN przestanie działać, aplikacja sama pokazuje monogramy. W stopce jest zastrzeżenie, że nazwy i logotypy służą wyłącznie informacji.
 - Strony zespołów (`/teams/`) dla NHL na razie nie powstają – tylko statyczna strona rankingu.
 
+## 10f. NBA (ranking koszykarski)
+
+- Źródła: 1946/47–2014/15 z pliku FiveThirtyEight `nbaallelo.csv` (wyniki z Basketball-Reference; mecze ABA pomijamy), od 2015/16 z publicznego scoreboardu ESPN (jedno zapytanie na dzień). Kod: `scripts/nba.py`, dane: `data/matches/nba.json`, `data/teams_nba.json`.
+- Zasady jak w NHL i piłce, ale bez remisów: start 1600, bez przewagi własnej hali i bonusu za różnicę punktów, wygrana po dogrywce to pełna wygrana. K: sezon zasadniczy (z play-in) 8, play-offy 12/16/24/32 (pierwsza runda … finał), `data/phases.json`, klucz `nba`.
+- W pliku historycznym nie ma rund play-offów – `series_depths` odtwarza je z serii: ostatnia seria to finał, poprzednie serie jego drużyn to półfinały itd.
+- Franczyzy: identyfikatory z pliku. Charlotte Hornets z lat 1988–2002 (`CHH`) plik przypisuje do Pelicans – poprawia to `CHH_FIX`. Kluby ABA wchodzą od pierwszego meczu NBA.
+- Pomijamy: przedsezonowe, All-Star i finał Pucharu NBA.
+- Codzienna synchronizacja pobiera dni od ostatniego zapisanego meczu (minus 5 dni) do dziś; dzień jest podmieniany tylko gdy świeża kopia ma co najmniej tyle meczów co zapisana. Logotypy (CDN ESPN) mają aktywne drużyny, reszta ma monogramy.
+- Strony zespołów NBA na razie nie powstają – tylko statyczna strona rankingu.
+
 ## 11. Co w razie wątpliwości
 
 Opisz problem w Claude Code razem z linkiem do czerwonego przebiegu lub issue – wszystkie skrypty mają testy
