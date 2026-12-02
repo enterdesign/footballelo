@@ -84,13 +84,27 @@ const ic = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/><
 const fmtTime = iso => new Date(iso).toLocaleString(I18N.locale[LANG], {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
 let D, C, T, route = {comp: "", tab: "ranking", team: ""};
 
+async function ensureBuild() {
+  // data files are cached by the browser/CDN: version them with the build time so a fresh
+  // deploy is never paired with stale data
+  if (!window.buildId) {
+    try { window.meta = await (await fetch(ROOT + "data/meta.json", {cache: "no-store"})).json(); window.buildId = window.meta.built; } catch (e) { window.buildId = Date.now(); }
+  }
+}
+// The home page (cards, search) needs only the teams and a few counts of every ranking: one small file instead of every match list.
+const light = {};
+async function loadHome() {
+  await ensureBuild();
+  try {
+    const r = await fetch(`${ROOT}data/home.json?v=${encodeURIComponent(window.buildId)}`);
+    if (!r.ok) throw new Error(r.status);
+    Object.assign(light, await r.json());
+  } catch (e) { await Promise.all(Object.keys(COMPS).map(load)); }          // fallback: the full files
+}
+const homeData = k => cache[k] || light[k];
 async function load(key) {
   if (!cache[key]) {
-    // data files are cached by the browser/CDN: version them with the build time so a fresh
-    // deploy is never paired with stale data
-    if (!window.buildId) {
-      try { window.meta = await (await fetch(ROOT + "data/meta.json", {cache: "no-store"})).json(); window.buildId = window.meta.built; } catch (e) { window.buildId = Date.now(); }
-    }
+    await ensureBuild();
     const r = await fetch(`${ROOT}${COMPS[key].file}?v=${encodeURIComponent(window.buildId)}`);
     if (!r.ok) throw new Error(r.status);
     cache[key] = prepare(await r.json());
@@ -222,10 +236,10 @@ const art = (d, c) => {
   return `<div class="mosaic">${tiles.map(u => `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div>`;
 };
 const tile = (k, group) => {
-  const d = cache[k], c = COMPS[k], fav = favKeys().includes(k);
+  const d = homeData(k), c = COMPS[k], fav = favKeys().includes(k);
   return `<div class="tile" data-k="${k}" data-g="${group}"${editing ? ' draggable="true"' : ""}>
     <a class="home-card" href="#${k}" style="--c1:${c.c1};--c2:${c.c2}">${art(d, c)}<div class="eyebrow">${c.short || c.eyebrow}</div>
-      <h2>${L("elo_ranking")}</h2><div class="subtitle">${d.periods.length} ${c.periodN || c.period.toLowerCase()} · ${d.matches.length.toLocaleString(LANG)} ${L("matches_n")} · ${d.teams.length} ${c.nounN || c.noun.toLowerCase()}</div>
+      <h2>${L("elo_ranking")}</h2><div class="subtitle">${d.nPeriods ?? d.periods.length} ${c.periodN || c.period.toLowerCase()} · ${(d.nMatches ?? d.matches.length).toLocaleString(LANG)} ${L("matches_n")} · ${d.teams.length} ${c.nounN || c.noun.toLowerCase()}</div>
       <div class="subtitle">${L("through")} ${esc(d.last)}${c.live ? " · " + esc(c.live) : ""}</div>${leadHtml(d, c)}</a>
     <button class="star" data-a="star" aria-pressed="${fav}" title="${L(fav ? "fav_remove" : "fav_add")}" aria-label="${L(fav ? "fav_remove" : "fav_add")}"><span class="gl">${fav ? "★" : "☆"}</span>${ic(fav ? "star-fill" : "star")}</button>
     <span class="mv"><button data-a="mv" data-d="-1" title="${L("move_up")}" aria-label="${L("move_up")}">↑</button><button data-a="mv" data-d="1" title="${L("move_down")}" aria-label="${L("move_down")}">↓</button></span></div>`;
@@ -282,8 +296,8 @@ function wireSearch() {
   const q = $("hs"), res = $("hsr"); let hits = [], sel = 0;
   const find = v => {
     const out = [], best = new Map();
-    Object.keys(COMPS).forEach(k => { const c = COMPS[k], n = c.short || c.eyebrow; if (fold(n).includes(v) || fold(c.eyebrow).includes(v)) out.push({kind: "r", k, name: n, sub: L("elo_ranking"), val: cache[k] ? topTeams(cache[k], 1)[0].elo : ""}); });
-    Object.keys(COMPS).forEach(k => { const d = cache[k], c = COMPS[k]; if (!d) return;
+    Object.keys(COMPS).forEach(k => { const c = COMPS[k], n = c.short || c.eyebrow; if (fold(n).includes(v) || fold(c.eyebrow).includes(v)) out.push({kind: "r", k, name: n, sub: L("elo_ranking"), val: homeData(k) ? topTeams(homeData(k), 1)[0].elo : ""}); });
+    Object.keys(COMPS).forEach(k => { const d = homeData(k), c = COMPS[k]; if (!d) return;
       d.teams.forEach(t => { if (![t.name, tn2(t, c), ...(t.aliases || [])].some(n => fold(n).includes(v))) return;
         const b = best.get(t.name); if (!b || t.matches > b.t.matches) best.set(t.name, {t, k, c}); }); });
     best.forEach(({t, k, c}) => out.push({kind: "t", k, t, c, name: tnc(t, c), sub: c.short || c.eyebrow, val: t.elo}));
@@ -309,11 +323,11 @@ function wireSearch() {
 }
 async function renderHome() {
   document.title = L("home_title");
-  await Promise.all(Object.keys(COMPS).map(load));
+  await loadHome();
   drawCards(); wireHome(); wireSearch();
   const m = window.meta || {};
   const names = Object.values(COMPS).filter(c => c.live).map(c => esc(c.short || c.eyebrow)).join(", ");
-  $("home-status").innerHTML = L("home_status", names, esc(cache.wc ? cache.wc.last : ""), esc(cache.euro ? cache.euro.last : ""), esc(cache.copa ? cache.copa.last : ""),
+  $("home-status").innerHTML = L("home_status", names, esc(homeData("wc") ? homeData("wc").last : ""), esc(homeData("euro") ? homeData("euro").last : ""), esc(homeData("copa") ? homeData("copa").last : ""),
     m.synced ? fmtTime(m.synced) : L("na"), m.built ? fmtTime(m.built) : L("na"));
   $("home-recent").innerHTML = await recentHtml();
 }

@@ -144,6 +144,7 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     failed = False
     info = {}
+    home = {}                  # what the home page needs (cards, search) without downloading every match list
     for key in COMPS:
         out, bad = build(key)
         if bad:
@@ -154,6 +155,8 @@ def main():
             continue
         (outdir / f"{key}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"[{key}] {len(out['matches'])} matches, {len(out['teams'])} teams")
+        periods = [m[0] for i, m in enumerate(out["matches"]) if i == 0 or out["matches"][i - 1][0] != m[0]]
+        home[key] = {"teams": out["teams"], "nPeriods": len(periods), "nMatches": len(out["matches"]), "last": periods[-1]}
         info[key] = {"matches": len(out["matches"]), "last": out["matches"][-1][0],
                      "last_matches": sum(1 for m in out["matches"] if m[0] == out["matches"][-1][0])}
     if failed:
@@ -162,6 +165,7 @@ def main():
     meta = {"built": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "synced": load(sync)["synced"] if sync.exists() else None, "comps": info}
     (outdir / "meta.json").write_text(json.dumps(meta))
+    (outdir / "home.json").write_text(json.dumps(home, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if record:
         fresh = recent.record(RECENT, meta["built"])
         print(f"recently added: {len(fresh)} new match(es) since the previous build")
