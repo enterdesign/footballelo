@@ -237,7 +237,7 @@ const art = (d, c) => {
 };
 const tile = (k, group) => {
   const d = homeData(k), c = COMPS[k], fav = favKeys().includes(k);
-  return `<div class="tile" data-k="${k}" data-g="${group}"${editing ? ' draggable="true"' : ""}>
+  return `<div class="tile" data-k="${k}" data-g="${group}" data-sec="${groupOf(k)}"${editing ? ' draggable="true"' : ""}>
     <a class="home-card" href="#${k}" style="--c1:${c.c1};--c2:${c.c2}">${art(d, c)}<div class="eyebrow">${c.short || c.eyebrow}</div>
       <h2>${L("elo_ranking")}</h2><div class="subtitle">${d.nPeriods ?? d.periods.length} ${c.periodN || c.period.toLowerCase()} · ${(d.nMatches ?? d.matches.length).toLocaleString(LANG)} ${L("matches_n")} · ${d.teams.length} ${c.nounN || c.noun.toLowerCase()}</div>
       <div class="subtitle">${L("through")} ${esc(d.last)}${c.live ? " · " + esc(c.live) : ""}</div>${leadHtml(d, c)}</a>
