@@ -42,6 +42,50 @@ class Nhl(unittest.TestCase):
     def test_season_label(self):
         self.assertEqual(nhl.season_label(20232024), "2023/24")
 
+    def test_web_api_day_rows(self):
+        payload = {"games": [
+            {"id": 2026020500, "season": 20262027, "gameType": 2, "gameState": "OFF", "homeTeam": {"id": 1, "score": 3}, "awayTeam": {"id": 2, "score": 2},
+             "periodDescriptor": {"number": 4}},
+            {"id": 2026020501, "season": 20262027, "gameType": 2, "gameState": "FUT", "homeTeam": {"id": 1}, "awayTeam": {"id": 2}},
+            {"id": 2026010001, "season": 20262027, "gameType": 1, "gameState": "OFF", "homeTeam": {"id": 1, "score": 1}, "awayTeam": {"id": 2, "score": 0}}]}
+        rows = nhl.parse_score_day("2026-12-20", payload)
+        self.assertEqual(len(rows), 1)
+        out = nhl.parse(rows, TEAMS, running_season=2026)
+        self.assertEqual((out[0]["date"], out[0]["season"], out[0]["goalsA"], out[0]["et"]), ("2026-12-20", "2026/27", 3, True))
+
+    def test_fallback_adds_the_missing_days_and_keeps_stored_ones(self):
+        from datetime import date, timedelta
+        today = date.today()
+        old = [{"season": nhl.season_label(int(f"{nhl.current_start_year()}{nhl.current_start_year() + 1}")), "date": (today - timedelta(days=6)).isoformat(),
+                "phase": "league", "teamA": "A Team", "teamB": "B Team", "goalsA": 1, "goalsB": 0}]
+        calls = []
+
+        def fake_get(url, tries=5):
+            calls.append(url)
+            day = url.rsplit("/", 1)[1]
+            if day == (today - timedelta(days=6)).isoformat():
+                return {"games": []}                                   # fewer than stored: the stored game stays
+            y = nhl.current_start_year()
+            return {"games": [{"id": 1, "season": int(f"{y}{y + 1}"), "gameType": 2, "gameState": "FINAL", "homeTeam": {"id": 1, "score": 4}, "awayTeam": {"id": 2, "score": 1}}]}
+        real, nhl.get = nhl.get, fake_get
+        try:
+            out = nhl.refresh_days(old, TEAMS)
+        finally:
+            nhl.get = real
+        self.assertIn(old[0], out)
+        self.assertGreater(len(out), 3)
+        self.assertEqual(max(m["date"] for m in out), today.isoformat())
+
+    def test_stats_api_failure_falls_back_to_the_web_api(self):
+        real = (nhl.fetch_season, nhl.refresh_days)
+        nhl.fetch_season = lambda y: (_ for _ in ()).throw(RuntimeError("HTTP 400"))
+        nhl.refresh_days = lambda old, teams, back=4: old + [{"marker": True}]
+        try:
+            out = nhl.refresh([{"season": "2000/01", "date": "2000-10-01"}], TEAMS)
+        finally:
+            nhl.fetch_season, nhl.refresh_days = real
+        self.assertEqual(out[-1], {"marker": True})
+
     def test_k_values(self):
         import json
         ph = json.loads((Path(__file__).resolve().parent.parent / "data" / "phases.json").read_text())["nhl"]

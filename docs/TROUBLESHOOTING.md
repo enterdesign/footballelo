@@ -317,6 +317,7 @@ Poprzedni wygląd „gazetowy” jest w `site/style.classic.css` i działa na ty
 - Codzienna synchronizacja odświeża dwa ostatnie sezony; sezon jest zastępowany tylko gdy świeża kopia ma co najmniej tyle meczów co zapisana.
 - Logotypy (`assets.nhle.com`) mają tylko aktywne franczyzy; reszta ma monogramy. Jeśli CDN przestanie działać, aplikacja sama pokazuje monogramy. W stopce jest zastrzeżenie, że nazwy i logotypy służą wyłącznie informacji.
 - Strony zespołów (`/teams/`) dla NHL na razie nie powstają – tylko statyczna strona rankingu.
+- Gdy API statystyk NHL odrzuca zapytanie (w logu `NHL 2026/27: HTTP Error 400`), `nhl.py` próbuje pobrać sezon stronami po 100, a gdy i to zawiedzie, dociąga ostatnie dni z oficjalnego web API (`api-web.nhle.com/v1/score/<data>`), dzień po dniu. Treść błędu API jest teraz wypisywana w logu. Alarm „NHL: no new matches for N days" w issue oznacza, że pobieranie nie działa, a mecze są rozgrywane.
 
 ## 10f. NBA (ranking koszykarski)
 
