@@ -104,6 +104,7 @@ TX = {
            "shell_desc": ("Ranking Elo de fútbol: Mundial, Eurocopa, Copa América, Liga de Naciones, Liga de Campeones, Liga Europa, Liga Conferencia, "
                           "Premier League, La Liga, Serie A, Bundesliga y Ligue 1. Una sola escala Elo, todos los partidos desde el principio, actualizado a diario."),
            "eyebrow": "Fútbol", "aria": "Todos los rankings",
+           "lede": "Todos los equipos empiezan con 1600. Cada partido desde el primero mueve la puntuación; el método es público.",
            "noscript": "Ranking ELO de fútbol: puntuaciones ELO de selecciones y clubes, actualizadas a diario. Se necesita JavaScript para la vista interactiva; las páginas estáticas de arriba muestran la parte alta de cada ranking."},
     "pt": {"name": "Português", "all": "← Todos os rankings", "open": "Abrir o ranking interativo", "top": "Top {n}", "col_name": "Nome",
            "country": "País", "region": "Região", "elo": "Elo", "matches": "Jogos", "about_h": "Sobre este ranking Elo de futebol",
@@ -121,6 +122,7 @@ TX = {
            "shell_desc": ("Ranking Elo de futebol: Copa do Mundo, Eurocopa, Copa América, Liga das Nações, Liga dos Campeões, Liga Europa, Liga Conferência, "
                           "Premier League, La Liga, Serie A, Bundesliga e Ligue 1. Uma única escala Elo, todos os jogos desde o início, atualizado diariamente."),
            "eyebrow": "Futebol", "aria": "Todos os rankings",
+           "lede": "Todas as equipes começam com 1600. Cada jogo desde o primeiro move a pontuação; o método é público.",
            "noscript": "Ranking ELO de futebol: pontuações ELO de seleções e clubes, atualizadas diariamente. É preciso JavaScript para a vista interativa; as páginas estáticas acima mostram o topo de cada ranking."},
     "pl": {"name": "Polski", "all": "← Wszystkie rankingi", "open": "Otwórz interaktywny ranking", "top": "Top {n}", "col_name": "Nazwa",
            "country": "Kraj", "region": "Region", "elo": "Elo", "matches": "Mecze", "about_h": "O rankingu Elo piłki nożnej",
@@ -138,6 +140,7 @@ TX = {
            "shell_desc": ("Ranking Elo piłki nożnej: mistrzostwa świata, mistrzostwa Europy, Copa América, Liga Narodów, Liga Mistrzów, Liga Europy, Liga Konferencji, "
                           "Premier League, La Liga, Serie A, Bundesliga i Ligue 1. Jedna skala Elo, wszystkie mecze od początku, aktualizacja codziennie."),
            "eyebrow": "Piłka nożna", "aria": "Wszystkie rankingi",
+           "lede": "Każdy zespół zaczyna od 1600. Każdy mecz od pierwszego przesuwa ocenę; metoda jest jawna.",
            "noscript": "Ranking ELO piłki nożnej: punktacja ELO reprezentacji i klubów, aktualizowana codziennie. Widok interaktywny wymaga JavaScriptu; statyczne strony powyżej pokazują czołówkę każdego rankingu."},
 }
 
@@ -308,6 +311,7 @@ def shell(index_html, lang):
         (r"url\('img/home.jpg'\)", "url('../img/home.jpg')"),
         (r'<div class="eyebrow">Football</div>', f'<div class="eyebrow">{e(t["eyebrow"])}</div>'),
         (r'(<div class="subtitle">)World Cup[^<]*(</div>)', lambda m: m.group(1) + e(subtitle) + m.group(2)),
+        (r'(<p class="lede" id="lede">)[^<]*(</p>)', lambda m: m.group(1) + e(t["lede"]) + m.group(2)),
         (r"← All rankings", t["all"]),
         (r'<nav id="lang".*?</nav>', lambda m: lang_nav(lang)),
         (r'<nav id="seo-links".*?</nav>', lambda m: nav),

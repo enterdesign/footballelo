@@ -329,6 +329,14 @@ Poprzedni wygląd „gazetowy” jest w `site/style.classic.css` i działa na ty
 - Codzienna synchronizacja pobiera dni od ostatniego zapisanego meczu (minus 5 dni) do dziś; dzień jest podmieniany tylko gdy świeża kopia ma co najmniej tyle meczów co zapisana. Logotypy (CDN ESPN) mają aktywne drużyny, reszta ma monogramy.
 - Strony zespołów NBA na razie nie powstają – tylko statyczna strona rankingu.
 
+## 10g. Wygląd „tablica wyników nocą" (look 2)
+
+- `site/style.css`: ciemny (domyślnie) i jasny (`prefers-color-scheme: light`) wariant tej samej tablicy. Limonka (`--accent`) to linia 1600 i najważniejsze liczby; w jasnym motywie limonka jest zakreślaczem za liczbami (`--mark`), a tekst akcentu to ciemna oliwka.
+- Jedna rodzina, Archivo (zmienna, osie szerokości i grubości, `site/assets/fonts/archivo-*.woff2`): wąska i gruba dla tytułów i liczb (`font-stretch:68–75%`), normalna szerokość dla nazw i tekstu.
+- Strona główna: nagłówek, zdanie wyjaśniające, wyszukiwarka i lista „Najwyżej oceniani teraz" (`drawBoard()` w `app.js`, klucze `highest` i `home_lede` w `i18n.js`, tekst zdania dla wersji es/pt/pl wstawia `seo.shell()`); rankingi jako indeks z rzędami zamiast kart.
+- Jedna kolumna treści: `--gut` w `style.css` (lewa krawędź logo, nagłówka, zakładek i wierszy jest ta sama).
+- Poprzednie wyglądy: `style.classic.css` (przycisk „Classic look"), mockupy wariantów w `design-options/`.
+
 ## 11. Co w razie wątpliwości
 
 Opisz problem w Claude Code razem z linkiem do czerwonego przebiegu lub issue – wszystkie skrypty mają testy
