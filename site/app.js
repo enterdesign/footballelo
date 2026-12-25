@@ -167,7 +167,7 @@ async function render() {
   try { D = await load(route.comp); } catch (e) { $("view").innerHTML = `<div class="empty">${L("load_failed")}</div>`; return; }
   C = COMPS[route.comp];
   $("comp-bg").style.backgroundImage = `url('${ROOT}${C.img}')`;
-  $("eyebrow").textContent = C.eyebrow;
+  $("eyebrow").textContent = C.eyebrow.replace(/\s*\([^)]*\)\s*$/, "");          // the period is in the line below
   $("subtitle").textContent = `${D.periods[0]} – ${D.last}` + (window.meta && window.meta.synced ? ` · ${L("data_checked")} ${fmtTime(window.meta.synced)}` : "");
   $("stats").innerHTML = [[D.periods.length, C.period], [D.matches.length.toLocaleString(LANG), L("matches_label")], [D.teams.length, C.noun]]
     .map(([v, l]) => `<div><div class="stat-val">${v}</div><div class="stat-label">${l}</div></div>`).join("");
@@ -239,8 +239,8 @@ const tile = (k, group) => {
   const d = homeData(k), c = COMPS[k], fav = favKeys().includes(k);
   return `<div class="tile" data-k="${k}" data-g="${group}"${editing ? ' draggable="true"' : ""}>
     <a class="home-card" href="#${k}" style="--c1:${c.c1};--c2:${c.c2}">${art(d, c)}<div class="eyebrow">${c.short || c.eyebrow}</div>
-      <h2>${L("elo_ranking")}</h2><div class="subtitle">${d.nPeriods ?? d.periods.length} ${c.periodN || c.period.toLowerCase()} · ${(d.nMatches ?? d.matches.length).toLocaleString(LANG)} ${L("matches_n")} · ${d.teams.length} ${c.nounN || c.noun.toLowerCase()}</div>
-      <div class="subtitle">${L("through")} ${esc(d.last)}${c.live ? " · " + esc(c.live) : ""}</div>${leadHtml(d, c)}</a>
+      <h2>${L("elo_ranking")}</h2><div class="subtitle s1">${d.nPeriods ?? d.periods.length} ${c.periodN || c.period.toLowerCase()} · ${(d.nMatches ?? d.matches.length).toLocaleString(LANG)} ${L("matches_n")} · ${d.teams.length} ${c.nounN || c.noun.toLowerCase()}</div>
+      <div class="subtitle s2">${L("through")} ${esc(d.last)}${c.live ? " · " + esc(c.live) : ""}</div>${leadHtml(d, c)}</a>
     <button class="star" data-a="star" aria-pressed="${fav}" title="${L(fav ? "fav_remove" : "fav_add")}" aria-label="${L(fav ? "fav_remove" : "fav_add")}"><span class="gl">${fav ? "★" : "☆"}</span>${ic(fav ? "star-fill" : "star")}</button>
     <span class="mv"><button data-a="mv" data-d="-1" title="${L("move_up")}" aria-label="${L("move_up")}">↑</button><button data-a="mv" data-d="1" title="${L("move_down")}" aria-label="${L("move_down")}">↓</button></span></div>`;
 };
@@ -321,10 +321,18 @@ function wireSearch() {
   $("hsx").onclick = () => { q.value = ""; draw(); q.focus(); };
   q.onblur = () => setTimeout(() => res.classList.remove("on"), 120);
 }
+function drawBoard() {                                  // the highest rated team of a few rankings, next to the headline
+  const hero = document.querySelector("#home .hero"); if (!hero) return;
+  let b = $("home-board"); if (!b) { b = document.createElement("div"); b.id = "home-board"; b.className = "board"; hero.appendChild(b); }
+  const keys = ["wc", "ucl", "pl", "spain", "nhl", "nba"].filter(k => homeData(k));
+  b.innerHTML = `<h2>${L("highest")}</h2><ol>${keys.map(k => { const d = homeData(k), c = COMPS[k], t = topTeams(d, 1)[0];
+    return `<li><a href="#${k}"><span>${esc(tnc(t, c))}<small>${esc(c.short || c.eyebrow)}</small></span><i></i><b>${t.elo}</b></a></li>`; }).join("")}</ol>`;
+}
 async function renderHome() {
   document.title = L("home_title");
   await loadHome();
-  drawCards(); wireHome(); wireSearch();
+  const lede = $("lede"); if (lede) lede.textContent = L("home_lede");
+  drawBoard(); drawCards(); wireHome(); wireSearch();
   const m = window.meta || {};
   const names = Object.values(COMPS).filter(c => c.live).map(c => esc(c.short || c.eyebrow)).join(", ");
   $("home-status").innerHTML = L("home_status", names, esc(homeData("wc") ? homeData("wc").last : ""), esc(homeData("euro") ? homeData("euro").last : ""), esc(homeData("copa") ? homeData("copa").last : ""),
